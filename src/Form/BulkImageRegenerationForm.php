@@ -50,21 +50,6 @@ class BulkImageRegenerationForm extends FormBase {
     // Get available image fields from config
     $image_fields = $this->getAvailableImageFieldsFromConfig();
 
-    // Debug: Count field_club_picture instances
-    $club_picture_count = $this->countFieldClubPictureInstances();
-    if ($club_picture_count > 0) {
-      $form['debug_info'] = [
-        '#type' => 'container',
-        '#attributes' => ['class' => ['messages', 'messages--status']],
-        'content' => [
-          '#markup' => $this->t('<strong>Debug info:</strong> Field club_picture instances: @count profiles have club pictures set.', [
-            '@count' => $club_picture_count,
-          ]),
-        ],
-        '#weight' => -100,
-      ];
-    }
-
     if (!empty($image_fields)) {
       $form['content_fields'] = [
         '#type' => 'checkboxes',
@@ -237,25 +222,6 @@ class BulkImageRegenerationForm extends FormBase {
     $batch_builder->setFinishCallback([static::class, 'finishBatch']);
 
     batch_set($batch_builder->toArray());
-  }
-
-  /**
-   * Count field_club_picture instances for debugging.
-   */
-  protected function countFieldClubPictureInstances(): int {
-    try {
-      $count = \Drupal::database()->select('profile__field_club_picture', 'fp')
-        ->countQuery()
-        ->execute()
-        ->fetchField();
-
-      return (int) $count;
-    } catch (\Exception $e) {
-      \Drupal::logger('bulk_image_regeneration')->error('Error counting field_club_picture instances: @error', [
-        '@error' => $e->getMessage(),
-      ]);
-      return 0;
-    }
   }
 
   /**
