@@ -1,0 +1,19 @@
+bulk_image_regeneration.admin_form:
+  path: '/admin/config/media/bulk-image-regeneration'
+  defaults:
+    _form: '\Drupal\bulk_image_regeneration\Form\BulkImageRegenerationForm'
+    _title: 'Bulk Image Regeneration'
+  requirements:
+    _permission: 'administer bulk image regeneration'
+  options:
+    _admin_route: true
+
+bulk_image_regeneration.batch_process:
+  path: '/admin/config/media/bulk-image-regeneration/process'
+  defaults:
+    _controller: '\Drupal\bulk_image_regeneration\Controller\BulkImageRegenerationController::processBatch'
+    _title: 'Processing Images'
+  requirements:
+    _permission: 'administer bulk image regeneration'
+  options:
+    _admin_route: true

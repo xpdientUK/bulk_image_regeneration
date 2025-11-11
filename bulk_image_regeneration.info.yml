@@ -1,0 +1,6 @@
+name: 'Bulk Image Regeneration'
+type: module
+description: 'Provides a user interface for bulk regenerating image derivatives with progress tracking.'
+package: 'Media'
+core_version_requirement: ^10 || ^11
+configure: bulk_image_regeneration.admin_form

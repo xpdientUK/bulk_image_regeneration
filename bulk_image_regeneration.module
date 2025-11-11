@@ -1,0 +1,26 @@
+<?php
+
+/**
+ * @file
+ * Provides help text for the Bulk Image Regeneration module.
+ */
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_help().
+ *
+ * @param string $route_name
+ *   The route name for which to show help.
+ * @param \Drupal\Core\Routing\RouteMatchInterface $route_match
+ *   The route match object.
+ *
+ * @return string|null
+ *   The help text for the route, or NULL if none is provided.
+ */
+function bulk_image_regeneration_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    case 'bulk_image_regeneration.admin_form':
+      return '<p>' . t('Use this form to regenerate image derivatives in bulk. You can select specific image styles and control batch processing options.') . '</p>';
+  }
+}

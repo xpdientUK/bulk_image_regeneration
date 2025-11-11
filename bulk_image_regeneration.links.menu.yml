@@ -1,0 +1,6 @@
+bulk_image_regeneration.admin_form:
+  title: 'Bulk Image Regeneration'
+  description: 'Regenerate image derivatives in bulk'
+  route_name: bulk_image_regeneration.admin_form
+  parent: system.admin_config_media
+  weight: 10
